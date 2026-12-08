@@ -96,7 +96,9 @@ Prices render as the number followed by `JOD`, trailing zeros stripped — `3 JO
 
 ## Images
 
-Drink photos live in `assets/drinks/` as WebP. At kiosk size (800×1100 max, quality 82) they run about a fifteenth of the supplied PNGs — **64 photos in 9.3 MB**. All are transparent cutouts, so they sit on any background.
+Drink photos live in `assets/drinks/` as WebP. At kiosk size (800×1100 max, quality 82) they run about a fifteenth of the supplied PNGs — **70 photos in 9.9 MB**. All are transparent cutouts, so they sit on any background.
+
+**Every drink has a photo**, one `.webp` per price-list code, so nothing on screen renders the placeholder. Three pairs of drinks share an identical image because the supplied files are byte-identical — see `TODO.md`. Check for that on every new drop: `scratchpad/dupes.js` compares the shipped photos against each other, which the source-side check cannot do.
 
 Conversion uses `sharp` installed **into the scratchpad, never the repo** — only the finished `.webp` files are committed, so the no-build-step rule holds. There is no WebP encoder on the machine otherwise.
 

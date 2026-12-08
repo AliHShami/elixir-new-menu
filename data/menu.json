@@ -210,7 +210,8 @@
           "name_ar": "هيربل كركم",
           "price": 3.25,
           "function": "nour",
-          "image": null
+          "image": "assets/drinks/hh-02.webp",
+          "scale": 0.8
         },
         {
           "id": "HH-03",
@@ -534,7 +535,8 @@
           "name_ar": "قهوة فلتر أمريكية",
           "price": 2.75,
           "function": null,
-          "image": null
+          "image": "assets/drinks/sc-04.webp",
+          "scale": 0.9
         },
         {
           "id": "SC-05",
@@ -542,7 +544,8 @@
           "name_ar": "كابتشينو",
           "price": 3.0,
           "function": null,
-          "image": null
+          "image": "assets/drinks/sc-05.webp",
+          "scale": 0.9
         },
         {
           "id": "SC-06",
@@ -602,7 +605,8 @@
           "name_ar": "آيس أمريكانو",
           "price": 2.5,
           "function": null,
-          "image": null
+          "image": "assets/drinks/ic-01.webp",
+          "scale": 0.8
         },
         {
           "id": "IC-02",
@@ -637,7 +641,8 @@
           "name_ar": "آيس موكا",
           "price": 3.5,
           "function": null,
-          "image": null
+          "image": "assets/drinks/ic-05.webp",
+          "scale": 0.8
         },
         {
           "id": "IC-06",
@@ -645,7 +650,8 @@
           "name_ar": "آيس V60",
           "price": 4.0,
           "function": null,
-          "image": null
+          "image": "assets/drinks/ic-06.webp",
+          "scale": 0.8
         },
         {
           "id": "IC-07",

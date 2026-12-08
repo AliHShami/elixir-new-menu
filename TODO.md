@@ -15,29 +15,23 @@
 Everything else about them is fine: A–Z, a–z, 0–9 and `.` are all present, which
 covers every heading in the app.
 
-## 2. Photo mapping — 64 of 70 done
+## 2. Photo mapping — done, 70 of 70
 
 Photos come from `D:\Elixir\Product Images\Elixir Products Images` — `Cold
 Drinks`, `Hot Drinks` and `Shots`, plus the dated drops the client adds beside
-them (`Drinks 23-11`, `Hot drinks 25-11`, `Drinks 27-11`). They are converted
-to WebP in `assets/drinks/`, named by the price-list code: `sm-02.webp`,
-`sh-10.webp`, and so on. 64 photos, 9.3 MB.
+them (`Drinks 23-11`, `Hot drinks 25-11`, `Drinks 27-11`, `Drinks 8-12`).
+They are converted to WebP in `assets/drinks/`, named by the price-list code:
+`sm-02.webp`, `sh-10.webp`, and so on. 70 photos, 9.9 MB.
 
 Files named `Image NN.png` were skipped as instructed — those are drinks that
 aren't on the current menu.
 
-**6 drinks still have no photo.** Each renders a dashed placeholder:
+**Every drink has a photo.** All eight categories are complete and no card
+renders the dashed placeholder any more. The placeholder code path stays — it is
+what a future `image: null` or a 404 falls back to — but nothing reaches it.
 
-| Category | Missing |
-|---|---|
-| Hot Herbal | HH-02 Turmeric |
-| Specialty Coffee | SC-04 American Filter, SC-05 Cappuccino |
-| Iced Coffee | IC-01 Iced Americano, IC-05 Iced Mocha, IC-06 Iced V60 |
-
-**Six of the eight categories are complete** — Smoothies, Milkshakes, Iced Tea,
-Spirulina and Shots, with Hot Herbal one short. **Five of the six gaps are
-coffee**, two Specialty and all three remaining Iced, so what is left is a
-small coffee shoot plus a single herbal.
+Three drinks do not have a photo *of their own*; they share one with another
+drink. See "Three pairs share a photograph" below before reshooting anything.
 
 **Five judgement calls to confirm** — the filename didn't match the menu name exactly:
 
@@ -93,19 +87,74 @@ drinks, no replacements. 3.2 MB of PNG became 0.27 MB of WebP.
   and the menu both spell it *lungo*, so the drink is unchanged).
 - `latte.png` fills **SC-06 Latte**.
 
-**Specialty Coffee now shows four different cups.** Worth raising before
+**Specialty Coffee now shows four kinds of cup.** Worth raising before
 go-live, since it is the one category where the vessel does the branding:
 
 | Cup | Drinks |
 |---|---|
 | Branded green ceramic | Americano, Flat White, Cortado |
 | Branded beige, runic band | Espresso, Macchiato |
+| Pebbled, unbranded (green / brown) | Cappuccino, Latte |
 | Matte black, unbranded | Lungo, Hot Chocolate |
-| Brown textured, unbranded | Latte |
 
-Each photo is unambiguous about its drink, so all four are wired as supplied —
-but half the category is now served in cups that carry no ELIXIR mark, and the
-two unbranded styles do not match each other either.
+Each photo is unambiguous about its drink, so all are wired as supplied — but
+half the category is now served in cups that carry no ELIXIR mark.
+
+**Six more arrived 8 Dec 2026**, from
+`D:\Elixir\Product Images\Elixir Products Images\Drinks 8-12`, offered as the
+last of the missing drinks. **Four were wired; two were not.** 6.3 MB of PNG
+became 0.44 MB of WebP.
+
+Wired, each file naming exactly one drink that had no photo:
+
+- `turmeric-herbal.png` fills **HH-02**, completing Hot Herbal. The press
+  matches HH-01 and the rest — handle on the left, no `DUKA` logo.
+- `cappuccino.png` fills **SC-05**.
+- `iced-americano.png` fills **IC-01**, in the house wavy glass.
+- `iced-v60.png` fills **IC-06**, in a plain rocks tumbler.
+
+The last two were held back and then wired **on the client's explicit
+decision**, because neither filename matched its drink:
+
+- **`american-filter-coffee.png` is the Americano photo.** It is
+  *byte-identical* to `Hot Drinks/americano-hot.png`
+  (`9e431735ce88226e22c5a9cf8bc0a1f5`), already SC-03 Americano. The client's
+  call: *"They both look the same. It's ok to use the same image for both."*
+  So **SC-03 and SC-04 now show the identical photograph side by side** in the
+  same row, at 2.75 JOD each. It is the most visible of the three shared pairs
+  — worth re-checking with fresh eyes before go-live, since it is a decision
+  and not an accident.
+- **`Creamy Wavy-Glass Iced Latte Cutout.png` is a latte; IC-05 is a mocha.**
+  The photo is genuinely new (nothing shipped is within 31 of it) — the house
+  wavy glass with milk and ice, and **no chocolate**. The client's call was to
+  wire it to **IC-05 Iced Mocha**, so that is where it is. Its filename is also
+  the only title-case, space-separated one in any of the folders, which is a
+  weak sign it came from somewhere other than the shoot.
+
+Both were given their own `sc-04.webp` and `ic-05.webp` rather than pointed at
+another drink's file, so a real photo later is a one-file drop-in and needs no
+change to `data/menu.json`.
+
+**Three pairs of drinks share one photograph.** This is the open item in the
+photography now that the count is complete:
+
+| Drinks | Where it comes from | On screen |
+|---|---|---|
+| SC-03 Americano, SC-04 American Filter Coffee | `americano-hot.png` = `Drinks 8-12/american-filter-coffee.png` (`9e431735ce88226e22c5a9cf8bc0a1f5`) | side by side, same row |
+| SC-07 Flat White, SC-08 Cortado | `flat-white-hot.png` = `cortado-hot.png` (`9881930259bc79a0e297fff2b8823adf`) | side by side, same row |
+| IC-02 Iced Latte, IC-04 Flavored Iced Latte | `ice-latte.png` = `ice-latte-flavored.png` (`3dc3674439f8b0b63f1616887f386010`) | one row apart, same column |
+
+Each pair is byte-identical at source, so the shipped WebPs are identical too.
+Only the first was a decision; the other two arrived that way in the very first
+photo pass and had been shipping unnoticed since. It is a consistent habit in
+the supplied folders — a drink without a photo gets an existing file copied
+under its name — so **check for it on every future drop**.
+
+`scratchpad/unused.js` could never have caught this: it compares sources
+against shipped files, never shipped files against each other.
+**`scratchpad/dupes.js` is the check that does** — every shipped photo against
+every other, same colour-thumbnail distance. Run it after any photo drop; it
+currently reports exactly these three pairs out of 70.
 
 **The misnamed iced tea is resolved.** `Cold Drinks/mango-ice-tea.png` was
 actually the **lemon** photo; it has since been renamed to `lemon-ice-tea.png`
